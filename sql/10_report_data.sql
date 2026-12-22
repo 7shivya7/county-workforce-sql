@@ -1,4 +1,5 @@
 -- Writes docs/data.js, the only file the report page reads.
+-- COLLATE "C" sorts names the same way on every computer, whatever its language.
 \pset format unaligned
 \pset tuples_only on
 \o docs/data.js
@@ -11,7 +12,7 @@ SELECT 'const DATA = ' || json_build_object(
               GROUP BY y) x),
     -- people and salaries by department and years of service, for the planner
     'planner', (
-        SELECT json_agg(json_build_array(department_name, years, people, salaries) ORDER BY department_name, years)
+        SELECT json_agg(json_build_array(department_name, years, people, salaries) ORDER BY department_name COLLATE "C", years)
         FROM (
             SELECT department_name, least(years, 35) AS years, count(*) AS people, round(sum(annual_salary)) AS salaries
             FROM staff
@@ -38,10 +39,10 @@ SELECT 'const DATA = ' || json_build_object(
             HAVING sum(n) >= 100
         ) dept),
     'titles', (
-        SELECT json_agg(json_build_array(job_title, staff_20_plus, next_in_line) ORDER BY pct_20_plus DESC, job_title)
-        FROM (SELECT * FROM titles_at_risk ORDER BY pct_20_plus DESC, job_title LIMIT 8) t),
+        SELECT json_agg(json_build_array(job_title, staff_20_plus, next_in_line) ORDER BY pct_20_plus DESC, job_title COLLATE "C")
+        FROM (SELECT * FROM titles_at_risk ORDER BY pct_20_plus DESC, job_title COLLATE "C" LIMIT 8) t),
     'gaps', (
-        SELECT json_agg(json_build_array(job_title, round(years_gap, 1), round(pay_gap_pct, 1), women, men) ORDER BY job_title)
+        SELECT json_agg(json_build_array(job_title, round(years_gap, 1), round(pay_gap_pct, 1), women, men) ORDER BY job_title COLLATE "C")
         FROM title_gaps)
 ) || ';';
 \o

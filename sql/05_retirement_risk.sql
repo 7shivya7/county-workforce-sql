@@ -35,6 +35,6 @@ SELECT job_title,
        next_in_line,
        round(next_in_line::numeric / nullif(staff_20_plus, 0), 2) AS next_in_line_per_leaver
 FROM titles_at_risk
-ORDER BY pct_20_plus DESC, job_title
+ORDER BY pct_20_plus DESC, job_title COLLATE "C"
 LIMIT 12;
 \o

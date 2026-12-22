@@ -24,5 +24,5 @@ SELECT job_title,
 FROM by_title
 WHERE new_staff >= 5
   AND experienced_staff >= 5
-ORDER BY premium_pct, job_title;
+ORDER BY premium_pct, job_title COLLATE "C";
 \o
