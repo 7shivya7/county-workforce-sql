@@ -1,5 +1,7 @@
 # Who works for the county?
 
+[![Rebuild](https://github.com/7shivya7/county-workforce-sql/actions/workflows/rebuild.yml/badge.svg)](https://github.com/7shivya7/county-workforce-sql/actions/workflows/rebuild.yml)
+
 A workforce analysis in PostgreSQL: where a county government could lose experience, whether women and men are paid the same for the same job, and whether staying in a job pays off. It uses the real 2016 payroll of Montgomery County, Maryland, with 9,228 employees and $677 million in salaries.
 
 ![Staff by years of service](docs/preview.png)
@@ -40,7 +42,7 @@ Every number above can be looked up in a file that the SQL writes. Running the p
 
 | Finding | Result | SQL |
 |---|---|---|
-| Staff, salaries, 20 and 25 years of service, hiring years | `results/10_headline_numbers.csv` | `sql/10_headline_numbers.sql` |
+| Staff, salaries, 20 and 25 years of service, hiring years | `results/10_headline_numbers.csv` | `sql/09_headline_numbers.sql` |
 | Libraries and other departments | `results/03_long_service_by_department.csv` | `sql/05_retirement_risk.sql` |
 | Fire captains and police sergeants | `results/04_titles_at_risk.csv` | `sql/05_retirement_risk.sql` |
 | Pay gap with its range | `results/05_pay_gap_steps.csv` | `sql/06_pay_gap.sql` |
@@ -55,15 +57,15 @@ These are patterns in one year of data. They show what goes together, not what c
 
 | File | What it does |
 |---|---|
-| `sql/01_schema.sql`, `02_load.sql` | Turn one flat file into employees, job titles, divisions and departments |
+| `sql/01_schema.sql`, `02_load.sql` | Turn one flat file into employees, job titles and departments |
 | `sql/03_model.sql` | `staff_as_of(date)`, a function that works out years of service on any day |
 | `sql/04_headcount.sql` | People and payroll by department |
 | `sql/05_retirement_risk.sql` | Long service by department and job title |
 | `sql/06_pay_gap.sql` | The pay gap in three steps with a 95% range, then split into its causes |
 | `sql/07_pay_for_experience.sql` | New against experienced pay in the same job |
 | `sql/08_checks.sql` | Stops the run if anyone is lost or repeated, or the split doesn't add up |
-| `sql/09_report_data.sql` | Writes the data for the report page |
-| `sql/10_headline_numbers.sql` | Writes the totals quoted here, so they can be looked up |
+| `sql/09_headline_numbers.sql` | Writes the totals quoted here, so they can be looked up |
+| `sql/10_report_data.sql` | Writes the data for the report page |
 
 A few choices worth explaining:
 
@@ -85,6 +87,12 @@ psql -d hr -f run_all.sql
 
 This rebuilds the tables, runs the checks, and rewrites `results/` and the report's data.
 
+### Can anyone rebuild it?
+
+Yes. Nothing depends on my computer. **No approval or account is needed.** The county's file is already in `data/`, so a download of this repository is enough. It's a public government file, and it has no names in it.
+
+GitHub also rebuilds the project on a clean machine after every change, with PostgreSQL 14, 16 and 18, and fails if any result comes out different. The badge at the top shows the latest run.
+
 ## Data and limits
 
 - Source: Montgomery County's yearly employee salary file for 2016. The county publishes these as open data ([the newer years are on data.gov](https://catalog.data.gov/dataset/employee-salaries-2024)). I used the copy in [skrub-data-files](https://github.com/skrub-data/skrub-data-files), which has no names in it.
@@ -105,3 +113,11 @@ The county's disclaimer, in its own words:
 > The data made available here has been modified for use from its original source, which is Montgomery County, Maryland ("the County"). THE COUNTY MAKES NO REPRESENTATIONS OR WARRANTIES AS TO THE COMPLETENESS, ACCURACY, OR TIMELINESS OF ANY DATA. THE COUNTY EXPRESSLY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. THE COUNTY MAKES NO REPRESENTATION OR WARRANTY AS TO THE WEBISTE OR APPLICATION USING DATA DRAWN FROM DATA.MONTGOMERYCOUNTYMD.GOV OR FOR THE USEFULNESS OR INTEGRITY OF THE WEB SITE OR APPLICATION. The data is subject to change and possible deletion, temporarily or permanently. It is understood that the information contained in the web feed is being used at one's own risk.
 
 This project isn't connected to or endorsed by the county.
+
+## Credit
+
+If you use this code or refer to it, you need to credit me and link to this repository:
+
+> Shivya (7shivya7). *Who works for the county?* 2026. https://github.com/7shivya7/county-workforce-sql
+
+This covers my own work: the SQL, the report and the write-up. The county's data stays under the county's own terms, described above.

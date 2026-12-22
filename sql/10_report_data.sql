@@ -1,5 +1,4 @@
 -- Writes docs/data.js, the only file the report page reads.
-SET search_path = hr;
 \pset format unaligned
 \pset tuples_only on
 \o docs/data.js
@@ -19,11 +18,7 @@ SELECT 'const DATA = ' || json_build_object(
             GROUP BY 1, 2
         ) p),
     'steps', (
-        SELECT json_agg(json_build_array(compared_within,
-                   round(100 * (women_avg_salary / men_avg_salary_same_mix - 1), 1),
-                   round(100 * (women_avg_salary - men_avg_salary_same_mix - 1.96 * standard_error) / men_avg_salary_same_mix, 1),
-                   round(100 * (women_avg_salary - men_avg_salary_same_mix + 1.96 * standard_error) / men_avg_salary_same_mix, 1),
-                   women) ORDER BY step)
+        SELECT json_agg(json_build_array(compared_within, women_vs_men_pct, low_pct, high_pct, women) ORDER BY step)
         FROM pay_gap_steps),
     'departments', (
         SELECT json_agg(json_build_array(department_name, bands, total) ORDER BY long_service DESC)
@@ -43,17 +38,10 @@ SELECT 'const DATA = ' || json_build_object(
             HAVING sum(n) >= 100
         ) dept),
     'titles', (
-        SELECT json_agg(json_build_array(job_title, veterans, next_in_line) ORDER BY veterans::numeric / n DESC)
-        FROM (
-            SELECT job_title, count(*) AS n,
-                   count(*) FILTER (WHERE years >= 20)            AS veterans,
-                   count(*) FILTER (WHERE years BETWEEN 5 AND 19) AS next_in_line
-            FROM staff GROUP BY job_title HAVING count(*) >= 40
-            ORDER BY count(*) FILTER (WHERE years >= 20)::numeric / count(*) DESC, job_title
-            LIMIT 8
-        ) t),
+        SELECT json_agg(json_build_array(job_title, staff_20_plus, next_in_line) ORDER BY pct_20_plus DESC, job_title)
+        FROM (SELECT * FROM titles_at_risk ORDER BY pct_20_plus DESC, job_title LIMIT 8) t),
     'gaps', (
-        SELECT json_agg(json_build_array(job_title, round(years_gap, 1), round(pay_gap_pct, 1), women, men))
+        SELECT json_agg(json_build_array(job_title, round(years_gap, 1), round(pay_gap_pct, 1), women, men) ORDER BY job_title)
         FROM title_gaps)
 ) || ';';
 \o

@@ -2,8 +2,6 @@
 -- Median full-time salary of people with 5-9 years against people with under 2,
 -- in the same job title. A small premium means new hires come in close to
 -- (or level with) people who have been there for years.
-SET search_path = hr;
-
 \o results/09_experience_premium.csv
 WITH by_title AS (
     SELECT job_title,

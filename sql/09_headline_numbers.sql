@@ -1,7 +1,5 @@
 -- The numbers in the README and the report text that no other file in results/
 -- shows directly, so that each one can be looked up.
-SET search_path = hr;
-
 \o results/10_headline_numbers.csv
 SELECT n.what, n.value
 FROM (

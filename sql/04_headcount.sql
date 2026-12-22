@@ -1,6 +1,4 @@
 -- Q1. Where are the people and the money?
-SET search_path = hr;
-
 \o results/01_departments.csv
 SELECT department_name,
        count(*)                                                     AS employees,
