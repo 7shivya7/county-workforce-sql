@@ -6,6 +6,16 @@ A workforce analysis in PostgreSQL: where a county government could lose experie
 
 **Open `docs/index.html` in a browser for the full report.** A slider shows what the county would lose if everyone past a certain number of years left. At 25 years it's 1,201 people and $115 million in salaries.
 
+## What I used
+
+| | |
+|---|---|
+| Type of project | People analytics: data modelling, statistics in SQL and a one-page report |
+| Languages | SQL (PostgreSQL), HTML, CSS and JavaScript for the page |
+| Database | PostgreSQL. Written on version 16, needs 14 or newer |
+| Tools | `psql` to run it, Git and GitHub |
+| Charts | Drawn as SVG in plain JavaScript, with no chart library. Fonts come from Google Fonts |
+
 ## What I found
 
 - **22% of staff have 20 or more years of service, and they hold 27% of the payroll.** Libraries are the most exposed department, at 34%.
@@ -13,7 +23,7 @@ A workforce analysis in PostgreSQL: where a county government could lose experie
 - **There's a thin layer behind them.** Only 467 of today's staff were hired from 2009 to 2011, against 1,385 from the three years before.
 - **The pay gap changes with how you measure it.** Across all full-time staff, women earn 2.8% *more* than men on average. In the same job title the difference is 0.2% less, which is too small to tell from no gap at all. With the same title and similar years of service, women earn 1.5% less, and chance alone is an unlikely explanation for that one (95% range: 0.7% to 2.2% less).
 - **Inside a job title, pay mostly follows experience.** In 30 of the 38 titles with at least 10 women and 10 men, the group with more years of service is also paid more (correlation 0.72).
-- **Experience pays very differently by job.** Office services coordinators with 5 to 9 years earn 5% more than new ones. For therapists it's 30%.
+- **Experience pays very differently by job.** Office services coordinators with 5 to 9 years earn 5% more than new ones. For therapists it's 30%. These groups are small, from 6 to 17 people, so treat them as a hint.
 
 ![Pay gap against experience gap, by job title](docs/preview-pay.png)
 
@@ -21,8 +31,25 @@ A workforce analysis in PostgreSQL: where a county government could lose experie
 
 1. Start succession planning with fire captains and police sergeants, then libraries. Those two jobs have fewer experienced people than veterans.
 2. Review pay at the level of job title and years of service. The overall average points the wrong way here. I'd begin with the titles furthest from the line in the chart above, such as Correctional Specialist III.
-3. Look at jobs with a small experience premium, such as office services coordinator and senior IT specialist. If new hires start close to what experienced people earn, those people have a reason to look elsewhere.
+3. Look at jobs with a small experience premium, such as office services coordinator and senior IT specialist. New hires there start close to what experienced people earn. I'd check whether that makes people leave, because this file can't show it.
 4. Get one more year of the file. With two years I could see who left and who was hired.
+
+## Where each number comes from
+
+Every number above can be looked up in a file that the SQL writes. Running the project again gives the same files.
+
+| Finding | Result | SQL |
+|---|---|---|
+| Staff, salaries, 20 and 25 years of service, hiring years | `results/10_headline_numbers.csv` | `sql/10_headline_numbers.sql` |
+| Libraries and other departments | `results/03_long_service_by_department.csv` | `sql/05_retirement_risk.sql` |
+| Fire captains and police sergeants | `results/04_titles_at_risk.csv` | `sql/05_retirement_risk.sql` |
+| Pay gap with its range | `results/05_pay_gap_steps.csv` | `sql/06_pay_gap.sql` |
+| Pay gap split into causes | `results/06_pay_gap_split.csv` | `sql/06_pay_gap.sql` |
+| Pay gap by job title | `results/07_pay_gap_by_title.csv` | `sql/06_pay_gap.sql` |
+| Pay follows experience | `results/08_gap_and_experience.csv` | `sql/06_pay_gap.sql` |
+| Pay for experience by job | `results/09_experience_premium.csv` | `sql/07_pay_for_experience.sql` |
+
+These are patterns in one year of data. They show what goes together, not what causes what. The recommendations are my own judgment.
 
 ## How it's built
 
@@ -36,6 +63,7 @@ A workforce analysis in PostgreSQL: where a county government could lose experie
 | `sql/07_pay_for_experience.sql` | New against experienced pay in the same job |
 | `sql/08_checks.sql` | Stops the run if anyone is lost or repeated, or the split doesn't add up |
 | `sql/09_report_data.sql` | Writes the data for the report page |
+| `sql/10_headline_numbers.sql` | Writes the totals quoted here, so they can be looked up |
 
 A few choices worth explaining:
 
@@ -64,3 +92,12 @@ This rebuilds the tables, runs the checks, and rewrites `results/` and the repor
 - There are no ages, so 20+ years of service stands in for being near retirement.
 - The closest pay comparison covers 1,385 of the 3,061 full-time women, because it needs at least three women and three men with the same title and similar service. It doesn't account for grade, education or performance, so it isn't proof of unequal pay or of equal pay.
 - 17 people have no gender recorded. They're left out of the pay gap only.
+
+## Can this be reused?
+
+**Yes for learning, with the notice below. Not for decisions about real people.**
+
+- The county makes this data public under its [terms of use](https://data.montgomerycountymd.gov/terms-of-use). They ask anyone who uses the data to show a disclaimer and not to suggest that the county is involved. They don't name an open license, so check them before you republish the file or use it commercially.
+- The results describe one county at the end of 2016. They can't be applied to other employers or to today, and they don't show whether anyone was treated unfairly.
+
+The data has been modified for use from its original source, Montgomery County, Maryland. The County doesn't promise that it's complete, accurate or up to date, or that this project is useful or correct. The data can change or be removed at any time, and you use it at your own risk. This project isn't connected to or endorsed by the county.
