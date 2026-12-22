@@ -118,6 +118,6 @@ This project isn't connected to or endorsed by the county.
 
 If you use this code or refer to it, you need to credit me and link to this repository:
 
-> Shivya (7shivya7). *Who works for the county?* 2026. https://github.com/7shivya7/county-workforce-sql
+> Shivya Kalra (7shivya7). *Who works for the county?* 2026. https://github.com/7shivya7/county-workforce-sql
 
 This covers my own work: the SQL, the report and the write-up. The county's data stays under the county's own terms, described above.
