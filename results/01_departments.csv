@@ -1,0 +1,38 @@
+department_name,employees,headcount_pct,payroll_musd,payroll_pct,running_payroll_pct,median_full_time_salary
+Department of Police,1844,20.0,132.8,19.6,19.6,75453
+Department of Health and Human Services,1556,16.9,115.3,17.0,36.6,78597
+Fire and Rescue Services,1311,14.2,104.0,15.4,52.0,76730
+Department of Transportation,1226,13.3,72.6,10.7,62.7,51697
+Correction and Rehabilitation,482,5.2,35.5,5.2,67.9,69744
+Department of General Services,404,4.4,30.7,4.5,72.5,73801
+Department of Liquor Control,408,4.4,20.2,3.0,75.5,53343
+Department of Public Libraries,375,4.1,19.9,2.9,78.4,70045
+Department of Permitting Services,221,2.4,19.8,2.9,81.3,87964
+Department of Technology Services,145,1.6,16.5,2.4,83.8,118400
+Department of Environmental Protection,160,1.7,14.2,2.1,85.9,84974
+Sheriff's Office,180,2.0,13.9,2.1,87.9,77029
+Department of Finance,115,1.2,11.2,1.7,89.6,93396
+Department of Recreation,124,1.3,9.3,1.4,90.9,69842
+County Council,89,1.0,8.6,1.3,92.2,93396
+County Attorney's Office,72,0.8,7.6,1.1,93.3,105470
+Department of Housing and Community Affairs,74,0.8,6.6,1.0,94.3,93396
+Office of Human Resources,65,0.7,6.2,0.9,95.2,97374
+Community Engagement Cluster,74,0.8,4.7,0.7,95.9,46627
+Offices of the County Executive,36,0.4,4.2,0.6,96.5,113374
+Office of Public Information,58,0.6,4.1,0.6,97.1,59125
+Office of Management and Budget,31,0.3,3.2,0.5,97.6,102664
+Office of Procurement,30,0.3,2.9,0.4,98.0,99469
+Community Use of Public Facilities,27,0.3,2.0,0.3,98.3,68522
+Board of Elections,26,0.3,1.9,0.3,98.6,68456
+Non-Departmental Account,14,0.2,1.5,0.2,98.8,108244
+Office of Consumer Protection,16,0.2,1.4,0.2,99.0,96244
+Office of Legislative Oversight,11,0.1,1.2,0.2,99.2,98421
+Office of Emergency Management and Homeland Security,12,0.1,1.1,0.2,99.4,89958
+Office of Agriculture,11,0.1,0.8,0.1,99.5,73525
+Office of Human Rights,8,0.1,0.8,0.1,99.6,93801
+Office of the Inspector General,6,0.1,0.7,0.1,99.7,106873
+Office of Intergovernmental Relations Department,5,0.1,0.7,0.1,99.8,139718
+Office of Zoning and Administrative Hearings,4,0.0,0.5,0.1,99.9,121401
+Ethics Commission,3,0.0,0.3,0.0,99.9,86935
+Board of Appeals Department,3,0.0,0.3,0.0,100.0,72442
+Merit System Protection Board Department,2,0.0,0.1,0.0,100.0,
