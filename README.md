@@ -100,4 +100,8 @@ This rebuilds the tables, runs the checks, and rewrites `results/` and the repor
 - The county makes this data public under its [terms of use](https://data.montgomerycountymd.gov/terms-of-use). They ask anyone who uses the data to show a disclaimer and not to suggest that the county is involved. They don't name an open license, so check them before you republish the file or use it commercially.
 - The results describe one county at the end of 2016. They can't be applied to other employers or to today, and they don't show whether anyone was treated unfairly.
 
-The data has been modified for use from its original source, Montgomery County, Maryland. The County doesn't promise that it's complete, accurate or up to date, or that this project is useful or correct. The data can change or be removed at any time, and you use it at your own risk. This project isn't connected to or endorsed by the county.
+The county's disclaimer, in its own words:
+
+> The data made available here has been modified for use from its original source, which is Montgomery County, Maryland ("the County"). THE COUNTY MAKES NO REPRESENTATIONS OR WARRANTIES AS TO THE COMPLETENESS, ACCURACY, OR TIMELINESS OF ANY DATA. THE COUNTY EXPRESSLY DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. THE COUNTY MAKES NO REPRESENTATION OR WARRANTY AS TO THE WEBISTE OR APPLICATION USING DATA DRAWN FROM DATA.MONTGOMERYCOUNTYMD.GOV OR FOR THE USEFULNESS OR INTEGRITY OF THE WEB SITE OR APPLICATION. The data is subject to change and possible deletion, temporarily or permanently. It is understood that the information contained in the web feed is being used at one's own risk.
+
+This project isn't connected to or endorsed by the county.
