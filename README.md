@@ -51,7 +51,7 @@ Every number above can be looked up in a file that the SQL writes. Running the p
 | Pay follows experience | `results/08_gap_and_experience.csv` | `sql/06_pay_gap.sql` |
 | Pay for experience by job | `results/09_experience_premium.csv` | `sql/07_pay_for_experience.sql` |
 
-These are patterns in one year of data. They show what goes together, not what causes what. The recommendations are my own judgment.
+These are patterns in one year of data. They show what goes together, not what causes what. The recommendations are judgment calls.
 
 ## How it's built
 
@@ -120,4 +120,4 @@ If you use this code or refer to it, you need to credit me and link to this repo
 
 > Shivya Kalra (7shivya7). *Who works for the county?* 2026. https://github.com/7shivya7/county-workforce-sql
 
-This covers my own work: the SQL, the report and the write-up. The county's data stays under the county's own terms, described above.
+This covers what's in this repository: the SQL, the report and the write-up. The county's data stays under the county's own terms, described above.

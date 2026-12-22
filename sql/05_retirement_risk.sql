@@ -12,7 +12,7 @@ SELECT department_name,
 FROM staff
 GROUP BY department_name
 HAVING count(*) >= 100
-ORDER BY pct_20_plus DESC;
+ORDER BY pct_20_plus DESC, department_name COLLATE "C";
 \o
 
 -- Job titles where the 20+ group is large compared with the people behind them.

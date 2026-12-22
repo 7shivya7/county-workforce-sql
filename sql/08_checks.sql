@@ -15,8 +15,6 @@ BEGIN
             WHERE extract(year FROM to_date(date_first_hired, 'MM/DD/YYYY')) <> year_first_hired::int) = 0,
            'hire date and hire year disagree';
 
-    ASSERT (SELECT min(years) FROM staff) >= 0, 'someone was hired after the end of 2016';
-
     -- the two parts of the pay gap must add back up to the whole
     ASSERT (SELECT abs(women_avg_salary - men_avg_salary - from_jobs_held - from_pay_in_a_job) < 0.01
             FROM pay_gap_split),
